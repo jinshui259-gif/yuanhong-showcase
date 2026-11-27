@@ -1,0 +1,37 @@
+/* 官方定位與資訊展示聲明：僅作用於新增註腳 */
+p.official-positioning {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #84765b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 企業資訊區塊：跨越既有網格欄位 */
+p.official-positioning--section {
+  grid-column: 1 / -1;
+}
+
+/* 深色聯絡區塊：沿用既有 .wrap 寬度並使用淺灰文字 */
+.banner p.official-positioning {
+  color: #a0a0a0;
+}
+
+p.official-positioning--band {
+  margin: 20px auto 0;
+}
+
+@media (max-width: 580px) {
+  p.official-positioning {
+    font-size: 12px;
+  }
+}
