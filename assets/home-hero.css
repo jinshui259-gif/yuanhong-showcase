@@ -1,0 +1,233 @@
+/* 首頁專用；載入於既有樣式之後，不影響內頁或頁尾。 */
+.home-page {
+  --home-charcoal: #090b0e;
+  --home-gold: #c1a16b;
+  --home-gold-border: #937647;
+}
+
+.home-page .mast {
+  background: var(--home-charcoal);
+  border-bottom-color: transparent;
+}
+
+.home-page .mast .nav-link,
+.home-page .mast .menu-toggle {
+  color: #f2f0e9;
+}
+
+.home-page .mast .nav-link:hover,
+.home-page .mast .nav-link[aria-current="page"] {
+  color: #dfc18d;
+}
+
+/* 單一連續背景：取消獨立橫幅與圖片內的英文品牌字標。 */
+.home-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(520px, calc(88vh - 104px), 720px);
+  min-height: clamp(520px, calc(88svh - 104px), 720px);
+  padding: 76px 24px 104px;
+  background: var(--home-charcoal);
+  color: #f4f1e9;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 16% 78%, rgba(157, 119, 57, .08), transparent 46%),
+    radial-gradient(ellipse at 84% 32%, rgba(157, 119, 57, .07), transparent 48%);
+}
+
+.home-hero__geometry {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home-hero__content {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-hero__rule {
+  display: block;
+  width: 52px;
+  height: 1px;
+  margin: 0 auto 28px;
+  background: var(--home-gold);
+}
+
+.home-hero__title {
+  margin: 0;
+  color: #f4f1e9;
+  font-family: var(--sans);
+  font-size: clamp(40px, 4.8vw, 70px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .045em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.home-hero__subtitle {
+  margin: 22px 0 0;
+  color: #c9c8c2;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: .08em;
+}
+
+.home-hero__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 408px);
+  margin: 36px auto 0;
+}
+
+.home-hero__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 15px 22px;
+  border: 1px solid var(--home-gold-border);
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.home-hero__action--primary {
+  background: #c1a16b;
+  border-color: #c1a16b;
+  color: #101215;
+}
+
+.home-hero__action--primary:hover {
+  background: #d1b37f;
+  border-color: #d1b37f;
+}
+
+.home-hero__action--secondary {
+  background: rgba(193, 161, 107, .035);
+  color: #e4d1ae;
+}
+
+.home-hero__action--secondary:hover {
+  background: rgba(193, 161, 107, .12);
+  border-color: #c1a16b;
+  color: #f4e4c8;
+}
+
+.home-hero__action:focus-visible,
+.home-hero__scroll:focus-visible {
+  outline: 2px solid #e8c98f;
+  outline-offset: 5px;
+}
+
+.home-hero__scroll {
+  position: absolute;
+  bottom: 27px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  transform: translateX(-50%);
+  color: #aaa79f;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+
+.home-hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(#c1a16b, rgba(193, 161, 107, .15));
+}
+
+@media (max-width: 780px) {
+  .home-page .mast .nav {
+    background: var(--home-charcoal);
+  }
+
+  .home-hero {
+    min-height: clamp(520px, calc(88vh - 90px), 680px);
+    min-height: clamp(520px, calc(88svh - 90px), 680px);
+  }
+}
+
+@media (max-width: 580px) {
+  .home-hero {
+    padding: 64px 24px 96px;
+  }
+
+  .home-hero__title {
+    font-size: clamp(32px, 8.6vw, 44px);
+    line-height: 1.45;
+    letter-spacing: .035em;
+  }
+
+  .home-hero__subtitle {
+    margin-top: 20px;
+    font-size: 17px;
+    letter-spacing: .04em;
+  }
+
+  .home-hero__rule {
+    width: 40px;
+    margin-bottom: 24px;
+  }
+
+  .home-hero__actions {
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .home-hero__action {
+    min-height: 54px;
+    padding: 14px 12px;
+    gap: 12px;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .home-hero__geometry {
+    width: 160%;
+    max-width: none;
+    left: -30%;
+    opacity: .8;
+  }
+
+  .home-hero__scroll {
+    bottom: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__action {
+    transition: none;
+  }
+}
