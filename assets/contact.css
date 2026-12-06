@@ -16,16 +16,19 @@
 .inquiry-submit:disabled { cursor: wait; opacity: .75; }
 @media (max-width: 620px) { .inquiry-fields { grid-template-columns: minmax(0, 1fr); } }
 .inquiry-layout {
-  grid-template-areas: "intro form" "line form";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "intro intro" "line form";
   row-gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 .inquiry-intro { grid-area: intro; }
 .inquiry-layout .inquiry-form { grid-area: form; }
 .line-service {
   grid-area: line;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: clamp(20px, 2.8vw, 36px);
+  padding-bottom: 0;
   background: #f9f9f7;
   border: 1px solid #e8e4dc;
 }
@@ -38,7 +41,14 @@
   padding: 8px 16px; border: 1px solid #c5a059; color: #654e26; background: transparent;
 }
 .line-service .line-button:hover, .line-service .line-button:focus-visible { background: #f0e9da; }
-.line-note { margin: 12px 0 0; color: #575550; font-size: 14px; line-height: 1.65; }
+.line-note {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-block: 18px;
+  color: #575550; font-size: 14px; line-height: 1.65;
+}
 @media (max-width: 780px) {
   .inquiry-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "line"; grid-template-rows: auto; }
 }

@@ -20,7 +20,7 @@ inquiry.addEventListener("submit", (event) => {
     return;
   }
   sendButton.disabled = true;
-  feedback.textContent = "正在連線至 FormSubmit…";
+  feedback.textContent = "正在送出訊息…";
 });
 window.addEventListener("pageshow", () => {
   sendButton.disabled = false;
